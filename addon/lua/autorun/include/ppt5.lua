@@ -690,6 +690,7 @@ else
                 end
 
                 local cam = ent:GetAttachment(ent:LookupAttachment('camera'))
+                if not cam then return end
 
                 ply:AddFlags(FL_NOTARGET)
                 ply:Freeze(true)
@@ -1023,7 +1024,7 @@ if SherlockHNS and IsValid(entity) and entity:IsPlayer() then
 
         timer.Simple(9, function()
             ent:PillSound('killvoiceline')
-            ply.OnHold = false
+            if IsValid(ply) then ply.OnHold = false end
             entity = nil
         end)
     end,
@@ -1180,7 +1181,7 @@ pk_pills.register("pill_ppt5huggy",{
             end
 
             timer.Simple(del + dur, function()
-                ply.WugVoiceTick = false
+                if IsValid(ply) then ply.WugVoiceTick = false end
             end)
         end
     end,
@@ -1325,6 +1326,7 @@ noragdoll=true,
         ent:PillAnim('roar')
 
         timer.Simple(3, function()
+            if not IsValid(ply) then return end
             ply.OnHold = false
 
             ply:Freeze(false)
@@ -1859,7 +1861,7 @@ if SherlockHNS and IsValid(entity) and entity:IsPlayer() then
         end)
 
         timer.Simple(7.3, function()
-            ply.OnHold = false
+            if IsValid(ply) then ply.OnHold = false end
             entity = nil
         end)
     end,
