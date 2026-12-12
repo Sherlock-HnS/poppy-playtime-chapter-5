@@ -630,7 +630,7 @@ else
             if ( pillentity:GetNWInt('Swallhaks', 0) >= CurTime() ) then
                 local entities = {}
 
-                for _, ent in ipairs(ents.GetAll()) do
+                for _, ent in ipairs(pk_pills.getLivingEnts and pk_pills.getLivingEnts() or ents.GetAll()) do
                     if IsValid(ent) then
                         if ent:IsPlayer() or ent:IsNPC() or ent:IsNextBot() then
                             if ent == ply then continue end 
