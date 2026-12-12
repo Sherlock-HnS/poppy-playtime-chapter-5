@@ -851,6 +851,7 @@ pk_pills.packStart("Poppy Playtime Chapter 5","Poppy Playtime Chapter 5","icon/p
 pk_pills.register("pill_ppt5prototype",{
 
     printName="The Prototype",
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
 	
     model="models/ppt/Prototype.mdl",
 	
@@ -1074,6 +1075,7 @@ end)
 pk_pills.register("pill_ppt5huggy",{
 
     printName="Huggy (Injured)",
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
 	
     model="models/ppt/HuggyInjured.mdl",
 	
@@ -1359,6 +1361,7 @@ end)
 pk_pills.register("pill_ppt5chum",{
 
     printName="Chum Chompkins",
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
 	
     model="models/ppt/Chum.mdl",
 	
@@ -1682,6 +1685,7 @@ end)
 pk_pills.register("pill_ppt5lily",{
 
     printName="Lily Lovebraids",
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
 	
     model="models/ppt/Lily.mdl",
 	
