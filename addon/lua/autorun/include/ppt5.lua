@@ -428,16 +428,18 @@ hook.Add("OnEntityCreated", "ppt5t_initialize_gem_2", function(ent)
 end)
 
 hook.Add("Think", "TrackPillCostumes_ppt5", function()
-    for _, ent in ipairs(ents.FindByClass("pill_ent_costume")) do
-        if !IsValid(ent) then continue end
+    -- lista mantida pelo pill base (sem varrer todas as entidades a cada Think)
+    local costumes = pk_pills.getCostumes and pk_pills.getCostumes() or ents.FindByClass("pill_ent_costume")
+    for i = 1, #costumes do
+        local ent = costumes[i]
+        local think = IsValid(ent) and ent.formTable and ent.formTable.think_n_ppt5
+        if not think then continue end -- só quem usa esta pill paga o custo
+
         local ply = ent:GetPillUser()
         local puppet = ent:GetPuppet()
-
         if not IsValid(puppet) or not IsValid(ply) then continue end
 
-        if ent.formTable.think_n_ppt5 then
-            ent.formTable.think_n_ppt5(ply, ent)
-        end
+        think(ply, ent)
     end
 end)
 
